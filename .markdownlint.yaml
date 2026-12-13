@@ -1,0 +1,17 @@
+# Base markdownlint rules for prose and pandoc documents.
+# Used by nvim-lint and conform (see lua/plugins/markdown.lua). A
+# .markdownlint.yaml or .markdownlint-cli2.yaml in a project overrides this.
+default: true
+
+MD001: false # heading levels may skip (e.g. # then ###)
+MD013: false # no line-length limit for prose
+MD024:
+  siblings_only: true # repeated headings like "Introduction" are fine
+MD025: false # several top-level headings per file
+MD026: false # headings may end in punctuation ("...to Socialism?")
+MD030: false # pandoc writes "1.  Item" with two spaces
+MD033: false # inline HTML is fine
+MD034: false # bare URLs (pandoc autolink_bare_uris)
+MD036: false # emphasis used as a heading
+MD041: false # files may start with \newpage or front matter
+MD060: false # table pipe alignment
